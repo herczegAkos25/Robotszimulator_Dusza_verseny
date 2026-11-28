@@ -3,7 +3,16 @@
 - Fejlesztői környezet: Visual Studio 2026.
 - Keretrendszer: .NET 10 (`net10.0-windows`), nyelv: C#, UI: WPF.
 - Futtatáshoz a gépen telepítve kell lennie a **.NET 10 Desktop Runtime**-nak (x64). Visual Studio 2026 telepítésével ez általában megvan. Ha nincs, a program nem indul el. A parancssori fordításhoz a .NET 10 SDK kell.
+- Minimális követelmény: Windows 10 vagy Windows 11 (x64), .NET 10 Desktop Runtime a futtatáshoz, .NET 10 SDK a fordításhoz.
+- Futás közben a program nem használ internetet, a fordításon kívül nincs szükség hálózati kapcsolatra.
 - Külső csomag: `WPF-UI` 4.3.0 (NuGet). Az első fordításkor a NuGet automatikusan letölti, ehhez internetkapcsolat kell. Lefordított változat nincs a beadott mappában, a `robot.exe` a fordítás után jön létre.
+
+## Tesztelt konfiguráció
+- Gép: Acer Nitro AN515-57 (laptop)
+- Processzor: 11th Gen Intel Core i5-11400H, 2,70 GHz, 6 mag, 12 szál
+- Memória: 32 GB RAM
+- Operációs rendszer: Windows 11 Pro, 10.0.26300 (64 bites)
+- Fordítás és futtatás: Visual Studio 2026, .NET 10
 
 ## Fordítás
 Visual Studióból:
