@@ -1,0 +1,9 @@
+3 5
+.#...
+>+...
+.#...
+support here
+drill
+step forward 1
+place charger
+step forward 1

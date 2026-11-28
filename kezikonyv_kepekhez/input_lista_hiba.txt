@@ -1,0 +1,7 @@
+1 4
+>...
+list szamok int
+push szamok 5
+push szamok 8
+set x to item szamok 2
+print x
