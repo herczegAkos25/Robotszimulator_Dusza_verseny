@@ -1,0 +1,12 @@
+1 6
+>.....
+list jelek bool
+push jelek true
+push jelek false
+push jelek true
+put jelek 1 true
+delete jelek 0
+set n to size jelek
+set elso to item jelek 0
+print n
+print elso

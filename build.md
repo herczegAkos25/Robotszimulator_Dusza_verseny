@@ -16,16 +16,16 @@
 
 ## Fordítás
 Visual Studióból:
-1. Nyisd meg a `Robotszimulator.slnx` fájlt.
+1. Nyisd meg a `Robotszimulator\Robotszimulator.slnx` fájlt.
 2. Build > Rebuild Solution (Debug vagy Release).
 
-Parancssorból (a projekt mappájában):
+Parancssorból (a repo gyökeréből):
 
-    dotnet build Robotszimulator.csproj -c Release
+    dotnet build Robotszimulator\Robotszimulator.csproj -c Release
 
 A kimenet neve `robot.exe` (a `Robotszimulator.csproj`-ban `AssemblyName` = `robot`):
-- Debug: `bin\Debug\net10.0-windows\robot.exe`
-- Release: `bin\Release\net10.0-windows\robot.exe`
+- Debug: `Robotszimulator\bin\Debug\net10.0-windows\robot.exe`
+- Release: `Robotszimulator\bin\Release\net10.0-windows\robot.exe`
 
 ## Futtatás
 - Grafikus felület (IDE), a megadott fájlokkal:
@@ -41,6 +41,7 @@ A kimenet neve `robot.exe` (a `Robotszimulator.csproj`-ban `AssemblyName` = `rob
 - Argumentum nélkül indítva vagy a `robot.exe`-re dupla kattintás után a Betöltés gombbal lehet fájlt választani.
 
 ## Mappaszerkezet
+- `Robotszimulator\` – a program forráskódja (a lenti elemek mind ebben a mappában vannak)
 - `Core\` – nyelv-értelmező (interpreter), robot, térkép, naplózás, blokkprogram modell
 - `UI\` – segédablakok (blokk hozzáadása/szerkesztése, mentés, beállítások, indítóképernyő)
 - `Képek\` – a térkép és a robot képei, a fordítás a kimeneti mappába másolja őket

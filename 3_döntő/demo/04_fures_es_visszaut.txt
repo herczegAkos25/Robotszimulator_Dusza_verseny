@@ -1,0 +1,33 @@
+5 13
+#############
+#############
+#>+&++&+++&+#
+#############
+#############
+list arany bool
+set n to 0
+set megy to true
+while megy
+  set t to get type
+  set furhato to t > 1
+  if furhato
+    drill
+    set itt to get here
+    set van to itt = 1
+    push arany van
+    set n to n + 1
+  else
+    set megy to false
+turn by 2
+set k to 0
+set tovabb to k < n
+while tovabb
+  step forward 1
+  set itt to get here
+  set van to itt = 1
+  if van
+    mine here
+    support here
+  set k to k + 1
+  set tovabb to k < n
+print n

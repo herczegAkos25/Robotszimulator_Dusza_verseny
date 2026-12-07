@@ -1,0 +1,29 @@
+5 12
+############
+############
+#>.@+.&+@..#
+############
+############
+list tavok int
+set osszes to 0
+set megy to true
+while megy
+  set kozet to isThere 1
+  if kozet
+    set t to get type
+    set furhato to t > 1
+    set megy to furhato
+    if furhato
+      push tavok t
+      drill
+      support here
+  else
+    step forward 1
+  set itt to get here
+  set a to itt = 1
+  set b to itt = 3
+  set van to a or b
+  if van
+    mine here
+    set osszes to osszes + 1
+print osszes
