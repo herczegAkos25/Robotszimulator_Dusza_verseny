@@ -1,20 +1,59 @@
-# Élő demó – menetrend (kb. 7 perc a 12-ből)
+# Élő demó: fő demó és hibás demó (kb. 6 perc)
 
-A demó fájlok ebben a mappában vannak, mind a ti saját, már kipróbált példáitokból (a kézikönyv képeihez készült inputokból). A weboldal (bemutato.html) a demó UTÁN jön: Csapat, Architektúra, Tanulság, Köszönjük.
+Két program van, ebben a mappában:
 
-| Idő | Mit csináltok | Fájl | Mit mondjatok |
-|---|---|---|---|
-| 0:00–0:30 | Rövid bevezető, a főablak megnyitása | – | Mi ez: robot IDE, a robot fúr, támaszt, aranyat gyűjt, energiával gazdálkodik. |
-| 0:30–2:00 | Betöltés, futtatás lépésenként | 01_alap_banyaszat.txt | `while`, `if`, `isThere`, `get type`, `drill`, `support here`, `mine here`, `print`. Mutassátok a térképet és a változók panelt. |
-| 2:00–3:15 | Ugyanaz blokk nézetben, majd vissza szövegre | 01_alap_banyaszat.txt | A behúzás adja a blokkokat; legfeljebb 3 szint fér a blokk nézetbe. |
-| 3:15–4:15 | Lista parancsok | 02_lista.txt | `list`, `push`, `put`, `delete`, `size`, `item`. Előre számoljátok ki a két `print` értékét, és ellenőrizzétek a naplóban. |
-| 4:15–5:15 | Támasz és töltő | 03_tamasz_es_tolto.txt | A támasz megtart, a töltő energiát ad; mutassátok az energia panelt és a Beállítások ablakot (árak, kapacitás). |
-| 5:15–6:15 | Fúrás és visszaút, hibakód | 04_fures_es_visszaut.txt | Lista bool-okkal jegyzi, hol volt arany; visszafelé csak ott bányász. Ha kell: hibakód és EOR a napló végén. |
-| 6:15–7:00 | Csendes mód + kézi vezérlés / visszajátszás | – | `robot.exe -q input output`: a mag felület nélkül fut. Az állapot-pillanatképekkel lépésenként vissza lehet nézni. |
-| 7:00 | Váltás a weboldalra (bemutato.html) | – | Csapat 1 perc, Architektúra 2–2,5 perc, Tanulság 1,5 perc, Köszönjük 0,5 perc. |
+- `fo_demo.txt`: hibátlan program, ezzel mutatjátok be az egész felületet.
+- `demo_hiba.txt`: négy szint mély program, a blokk nézet nem tudja megjeleníteni; kijavítjátok, elmentitek, és a végén futási hibát ad.
 
-## Előtte (10 perccel a fellépés előtt)
-- Mind a 4 fájlt futtassátok le egyszer, és írjátok fel a várt kimenetet (print értékek, hibakód).
-- A bemutató laptopon legyen már megnyitva az app és a bemutato.html egy másik ablakban/fülben. Váltás: Alt+Tab.
-- Ha valami elszáll: lépjetek tovább a következő sorra, a weboldal a mentőöv.
-- Az időmérő a weboldalon: T indítja, R nulláz.
+A régi `01`–`04` fájlok tartalékok, nem kellenek.
+
+A várt értékeket egy kis szimulátorral számoltam ki, nem az igazi appal. Futtassátok le mindkettőt egyszer előre, és vessétek össze.
+
+## 1. Fő demó (3:30)
+
+Térkép: egy 9 mezős folyosó, három aranyérccel. A robot a bal szélen áll, a töltőállomás a kiindulási mezőn van.
+
+| Lépés | Mit csináltok | Mit mondjatok |
+|---|---|---|
+| 1 | **Betöltés** gomb, `fo_demo.txt` | „Fent a gombok, bal oldalt a program, középen a térkép, jobbra az állapot, lent a konzol, a napló, az energianapló és a változók, legalul az állapotsor.” |
+| 2 | Szöveg nézet, majd váltás **blokk nézetre** és vissza | „Ugyanaz a program kétféleképp. Három szint mély, ennyit enged a blokk nézet.” |
+| 3 | **Nyomkövetés** be, **Léptetés** néhányszor | „Most a `while` ciklusban vagyunk. A `get type` megnézi, mi van a robot előtt, a `furhato` igaz, ezért az `if` törzse fut.” Mutassatok: a térképen eltűnik a kő, a változók panelen nő a lista, a naplóban új sor. |
+| 4 | Állapotpanel | „Fogy az energia, kopik a fúrófej, nő az arany, látjuk, merre néz a robot és mit lát a szenzor.” |
+| 5 | Visszalépés a nyilakkal | „Ez a pillanatképeknek köszönhető, az idő visszafordul.” |
+| 6 | **Lassú mód** vagy **Futtatás** a végéig | „A robot kifúrja a folyosót, támaszt rak, bányássza az aranyat, visszamegy a töltőhöz, tölt és új fúrófejet vesz.” |
+| 7 | **Beállítások** (akkumulátor) | „Itt az árak és a kapacitás állítható. Ha futás közben módosítjuk, újraindul a futtatás.” Ezt előbb próbáljátok ki, hogy tényleg így viselkedik-e. |
+| 8 | Kézi vezérlés egy mondatra kinyitva, aztán becsukva | „Ha kézzel akarjuk mozgatni a robotot, itt lehet. Alapból zárva van.” |
+
+Várható végeredmény (szimuláció szerint):
+
+- **Konzol:** `4`, `3`, `20`, `6800` (a töltőmező típusa 4, 3 arany, új fúrófej 20 élettartammal, 6800 Wh energia).
+- **Energianapló:** 9 fúrás (−500), 9 támasz (−300), `charge` (+5000), `buy drill` (−1000).
+- **Utasítások száma:** kb. 164, jóval a limit alatt.
+
+## 2. Hibás demó (2:30)
+
+| Lépés | Mit csináltok | Mit mondjatok |
+|---|---|---|
+| 1 | **Betöltés**: `demo_hiba.txt` (mentéshez másolatot használjatok!) | „Ez a program négy szint mély.” |
+| 2 | Váltás blokk nézetre | „A blokk nézet nem jelenik meg, az állapotsor megmondja az okot, a Szöveg nézet marad. A kiírás szerint legfeljebb 3 szint lehet.” |
+| 3 | Javítás a szövegben: töröljétek a `      if megy` sort, és a `        mine here` sorból vegyetek ki 2 szóközt | „A szöveg nézetben szabadon szerkeszthető. Kivesszük az egyik felesleges `if`-et.” |
+| 4 | Váltás blokk nézetre | „Most már megjelenik. Ez a javítás eredménye.” |
+| 5 | **Mentés** (Ctrl+S), utána nyissátok meg a fájlt szövegszerkesztőben, vagy töltsétek be újra | „Ténylegesen elmentődött a fájlra.” |
+| 6 | **Futtatás** | „A program lefut, kiírja a 3 aranyat, és a végén nekimegy a falnak.” Mutassátok: piros állapotsor, kiemelt hibás sor, a naplósor végén a `E_BEDROCK_HIT`, a napló végén az `EOR`. |
+
+Várható végeredmény (szimuláció szerint):
+
+- **Konzol:** `3`.
+- **Hiba:** a 18. sor `step forward 1`, `E_BEDROCK_HIT`.
+- **Energianapló:** 9 fúrás (−500).
+
+## Előtte ellenőrizzétek
+
+- A `Ctrl+S` tényleg mentést csinál-e, és melyik fájlt írja felül.
+- A Beállítások módosítása futás közben tényleg újraindítja-e a futtatást.
+- A blokk nézet üzenete a négy szintes programnál.
+- A két demó végeredménye egyezik-e a fentivel.
+
+## Utána: weboldal
+
+A hibás demó után váltás a weboldalra (Alt+Tab): Architektúra, Nehézségek, Tanulság, C# eszközök, Köszönjük.

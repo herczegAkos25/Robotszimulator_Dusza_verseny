@@ -1,0 +1,24 @@
+5 12
+############
+############
+#>+&++&++&+#
+############
+############
+list arany bool
+set kincs to 0
+set megy to true
+while megy
+  set t to get type
+  set furhato to t > 1
+  if furhato
+    drill
+    set itt to get here
+    set van to itt = 1
+    if van
+      set kincs to kincs + 1
+      if megy
+        mine here
+  else
+    set megy to false
+print kincs
+step forward 1

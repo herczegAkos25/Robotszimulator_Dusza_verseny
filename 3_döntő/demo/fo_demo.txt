@@ -1,0 +1,40 @@
+5 12
+############
+############
+#>+&++&++&+#
+############
+############
+list arany bool
+set kincs to 0
+set tavolsag to 0
+set megy to true
+while megy
+  set t to get type
+  set furhato to t > 1
+  if furhato
+    drill
+    support here
+    set tavolsag to tavolsag + 1
+    set itt to get here
+    set van to itt = 3
+    push arany van
+    if van
+      mine here
+      set kincs to kincs + 1
+  else
+    set megy to false
+turn by 2
+set tovabb to tavolsag > 0
+while tovabb
+  step forward 1
+  set tavolsag to tavolsag - 1
+  set tovabb to tavolsag > 0
+set hely to get here
+print hely
+charge
+buy drill
+set fej to get durability
+set energia to get energy
+print kincs
+print fej
+print energia
