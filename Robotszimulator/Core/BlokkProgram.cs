@@ -466,6 +466,8 @@ namespace Robotszimulator.Core
                         throw new InvalidOperationException("Az " + szavak[0] + " után pontosan egy feltétel állhat.");
                     }
                     return new Blokk(szavak[0] == "if" ? BlokkTipus.If : BlokkTipus.While, szavak[1]);
+                case "break":
+
 
                 default:
                     throw new InvalidOperationException("Ismeretlen utasítás: " + szavak[0]);

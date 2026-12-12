@@ -131,6 +131,8 @@ namespace Robotszimulator.UI
                     return "put (lista elemének módosítása)";
                 case BlokkTipus.Delete:
                     return "delete (lista elemének törlése)";
+                case BlokkTipus.Break:
+                    return "break";
                 default:
                     return "while (ciklus)";
             }

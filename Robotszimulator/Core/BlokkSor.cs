@@ -48,6 +48,7 @@ namespace Robotszimulator.Core
                     case BlokkTipus.Push: return "push";
                     case BlokkTipus.Put: return "put";
                     case BlokkTipus.Delete: return "delete";
+                    case BlokkTipus.Break: return "break";
                     default: return string.Empty;
                 }
             }

@@ -106,6 +106,7 @@ namespace Robotszimulator
                     {
                         if (!FeltetelKiertekeles(i)) break;
                         BlokkVegrehajtas(i + 1, blokkVege);
+                        EgyszeruUtasitasVegrehajtas(i);
                     }
                     i = blokkVege;
                 }
@@ -329,6 +330,9 @@ namespace Robotszimulator
                             throw new FutasHiba("E_TYPE_MISMATCH");
 
                         valtozok[szavak[1]] = ertek;
+                        break;
+                    case "break":
+
                         break;
                 }
             }

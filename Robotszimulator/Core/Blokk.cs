@@ -21,7 +21,8 @@ namespace Robotszimulator.Core
         ListDecl,
         Push,
         Put,
-        Delete
+        Delete,
+        Break
     }
 
     public class Blokk
@@ -61,6 +62,7 @@ namespace Robotszimulator.Core
                 case BlokkTipus.RemoveCharger:
                 case BlokkTipus.Charge:
                 case BlokkTipus.BuyDrill:
+                case BlokkTipus.Break:
                     return false;
                 default:
                     return true;
